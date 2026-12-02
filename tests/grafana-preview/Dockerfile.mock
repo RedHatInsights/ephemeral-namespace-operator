@@ -1,4 +1,12 @@
-FROM python:3.12-slim
-RUN pip install --no-cache-dir prometheus_client
-COPY mock-metrics.py /app/mock-metrics.py
-CMD ["python", "/app/mock-metrics.py"]
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:b5c6cbc1b5b5bac85d9a705a5099cb316aa41d175ee73c178616da494ed6a41f AS build
+WORKDIR /opt/app-root/src
+COPY --chown=65532:0 mock-metrics.py ./
+RUN python3.12 -m venv .venv && \
+    .venv/bin/pip install --no-cache-dir prometheus_client
+
+FROM registry.access.redhat.com/hi/python:3.12@sha256:930c57cfc60690e8d478eed968feb01feafe761465cd1a3bc2e8a3c6d30aa034
+WORKDIR /opt/app-root/src
+ENV PATH=/opt/app-root/src/.venv/bin:$PATH
+COPY --from=build --chown=65532:0 /opt/app-root/src/.venv/ .venv/
+COPY --chown=65532:0 mock-metrics.py ./
+ENTRYPOINT ["python3", "mock-metrics.py"]
