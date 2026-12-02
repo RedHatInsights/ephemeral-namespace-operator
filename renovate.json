@@ -1,29 +1,54 @@
 {
-	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": [
-		":disableMajorUpdates",
-		":group:kubernetesMonorepo",
-		"github>konflux-ci/mintmaker-presets:cve-automerge-all",
-		"group:all"
-	],
-	"dockerfile": {
-		"managerFilePatterns": [
-			"/Dockerfile$/",
-			"/Dockerfile-local$/"
-		]
-	},
-	"ignoreDeps": [
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "minimumReleaseAge": "2 days",
+  "extends": [
+    ":disableMajorUpdates",
+    "helpers:pinGitHubActionDigests",
+    "github>konflux-ci/mintmaker-presets:cve-automerge-all"
+  ],
+  "dockerfile": {
+    "managerFilePatterns": [
+     "/^Dockerfile-local$/"
+    ]
+  },
+  "ignoreDeps": [
 		"sigs.k8s.io/controller-runtime"
 	],
-	"packageRules": [
-		{
-			"matchDatasources": [ "docker" ],
-			"matchPackageNames": [
-				"registry.access.redhat.com/ubi9/go-toolset",
-				"registry.access.redhat.com/ubi9/ubi-minimal"
-			],
-			"versioning": "redhat"
-		}
-	],
-	"postUpdateOptions": [ "gomodTidy" ]
+  "packageRules": [
+    {
+      "description": "Keep Python version pinned to minor",
+      "matchPackageNames": [ "registry.access.redhat.com/hi/python" ],
+      "matchUpdateTypes": [ "major", "minor" ],
+      "enabled": false
+    },
+    {
+      "description": "Group Docker dependencies minor, patch and digest updates",
+      "matchDatasources": [ "docker" ],
+      "matchUpdateTypes": [ "digest", "minor", "patch", "pinDigest" ],
+      "groupName": "docker dependencies",
+      "groupSlug": "docker-dependencies"
+    },
+    {
+      "description": "Group go dependencies minor, patch and digest updates",
+      "matchDatasources": [ "go" ],
+      "matchUpdateTypes": [ "digest", "minor", "patch", "pinDigest" ],
+      "groupName": "go dependencies",
+      "groupSlug": "go-dependencies"
+    },
+    {
+      "description": "Group python dependencies minor, patch and digest updates",
+      "matchDatasources": [ "python" ],
+      "matchUpdateTypes": [ "digest", "minor", "patch", "pinDigest" ],
+      "groupName": "python dependencies",
+      "groupSlug": "python-dependencies"
+    },
+    {
+      "description": "Group GitHub Actions updates",
+      "matchManagers": [ "github-actions" ],
+      "matchUpdateTypes": [ "digest", "minor", "patch", "pinDigest" ],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    }
+  ],
+  "postUpdateOptions": [ "gomodTidy" ]
 }
