@@ -8,7 +8,7 @@ COPY --chown=65532:0 controllers/ controllers/
 COPY --chown=65532:0 config/ config/
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o manager main.go
 
-FROM registry.access.redhat.com/hi/go:1.25@sha256:73c09a07776692cde9be0d1490cdaf42f685a0c54325dcebcacdf810e9270744
+FROM registry.access.redhat.com/hi/static@sha256:cac22d5a26d90c14801f8e48cc99dcb8a08f270cdc9ebaa205ac5b29f8a3d2fa
 COPY --from=build --chown=65532:0 /workspace/manager /manager
 USER 65532:65532
 ENTRYPOINT ["/manager"]
