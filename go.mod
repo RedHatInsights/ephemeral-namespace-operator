@@ -6,15 +6,15 @@ require (
 	github.com/RedHatInsights/clowder v0.101.0
 	github.com/RedHatInsights/frontend-operator v0.2.0
 	github.com/RedHatInsights/rhc-osdk-utils v0.15.1
-	github.com/go-logr/logr v1.4.3
-	github.com/onsi/ginkgo/v2 v2.28.3
-	github.com/onsi/gomega v1.40.0
-	github.com/openshift/api v0.0.0-20260330162214-96f1f5ac7ff2
-	github.com/prometheus/client_golang v1.23.2
-	k8s.io/api v0.35.4
-	k8s.io/apimachinery v0.36.0-alpha.2
+	github.com/go-logr/logr v1.4.4
+	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/gomega v1.45.0
+	github.com/openshift/api af5d93487e0a
+	github.com/prometheus/client_golang v1.25.0
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
 	k8s.io/client-go v11.0.0+incompatible
-	sigs.k8s.io/cluster-api v1.13.1
+	sigs.k8s.io/cluster-api v1.15.0
 	sigs.k8s.io/controller-runtime v0.23.3
 )
 
@@ -93,11 +93,11 @@ require (
 )
 
 replace (
-	github.com/go-ini/ini => gopkg.in/ini.v1 v1.67.2
-	k8s.io/api => k8s.io/api v0.35.3
-	k8s.io/apiextensions-apiserver => k8s.io/apiextensions-apiserver v0.35.3
-	k8s.io/apimachinery => k8s.io/apimachinery v0.35.3
-	k8s.io/client-go => k8s.io/client-go v0.35.3
-	sigs.k8s.io/cluster-api => sigs.k8s.io/cluster-api v1.7.2
+	github.com/go-ini/ini => gopkg.in/ini.v1 v1.68.0
+	k8s.io/api => k8s.io/api v0.37.4
+	k8s.io/apiextensions-apiserver => k8s.io/apiextensions-apiserver v0.37.4
+	k8s.io/apimachinery => k8s.io/apimachinery v0.37.4
+	k8s.io/client-go => k8s.io/client-go v0.37.4
+	sigs.k8s.io/cluster-api => sigs.k8s.io/cluster-api v1.15.0
 	sigs.k8s.io/controller-runtime => sigs.k8s.io/controller-runtime v0.22.4
 )
