@@ -15,12 +15,12 @@ jobs:
     name: Envtest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         name: Set up Go
         with:
-          go-version: "1.25.9"
+          go-version: "1.27.5"
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         name: Checkout ENO
 
       - name: Download envtest binaries

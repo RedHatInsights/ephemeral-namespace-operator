@@ -17,19 +17,19 @@ jobs:
       - name: Display build environment
         run: printenv
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         name: Set up Go
         with:
-          go-version: "1.25.9"
+          go-version: "1.27.5"
         env:
           GO111MODULE: off
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         name: Checkout ENO
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
         with:
-          version: v2.8.0
+          version: v2.16.0
           # Configuration is read from .golangci.yml
           only-new-issues: false
