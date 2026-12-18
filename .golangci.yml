@@ -30,6 +30,10 @@ linters:
       - text: "dot-imports"
         linters:
           - revive
+      # TODO: migrate ctrl.Result{Requeue: true} to RequeueAfter
+      - text: "\\(sigs.k8s.io/controller-runtime.Result\\).Requeue is deprecated"
+        linters:
+          - staticcheck
 
 # Formatters configuration
 formatters:
