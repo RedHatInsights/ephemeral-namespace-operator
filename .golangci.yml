@@ -30,6 +30,18 @@ linters:
       - text: "dot-imports"
         linters:
           - revive
+      # TODO: migrate ctrl.Result{Requeue: true} to RequeueAfter
+      - text: "\\(sigs.k8s.io/controller-runtime.Result\\).Requeue is deprecated"
+        linters:
+          - staticcheck
+      # TODO: migrate to cluster-api core/v1beta2
+      - text: "sigs.k8s.io/cluster-api/api/core/v1beta1 is deprecated"
+        linters:
+          - staticcheck
+      # TODO: replace controller-runtime scheme.Builder with runtime.SchemeBuilder
+      - text: "sigs.k8s.io/controller-runtime/pkg/scheme.Builder is deprecated"
+        linters:
+          - staticcheck
 
 # Formatters configuration
 formatters:
