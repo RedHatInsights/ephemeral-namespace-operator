@@ -253,7 +253,7 @@ spec:
         - name: name
           value: source-build-oci-ta
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-source-build-oci-ta:0.4.1@sha256:c2e5665ca2ff36c16e5c3279a7af271240f2a9c9cfa946a7bea2cc9e9b49b364
+          value: quay.io/konflux-ci/tekton-catalog/task-source-build-oci-ta:0.5.0@sha256:d5543e3e50268fc5251cb0023db6b43086eba4329d493b518c4017c53add63ad
         - name: kind
           value: task
         resolver: bundles
@@ -481,7 +481,7 @@ spec:
         - name: name
           value: rpms-signature-scan
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-rpms-signature-scan:0.2.2@sha256:3979bf9b11b672a89b21b542ad50401596d36a544c466ca8fb261cc88b298cc7
+          value: quay.io/konflux-ci/tekton-catalog/task-rpms-signature-scan:0.2.2@sha256:014e3ba6a5df67eddfcc495b027c0fee5350a38df87f0efbd6918e0d5e4d2677
         - name: kind
           value: task
         resolver: bundles
