@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/go:1.26-builder@sha256:803f0f2ff956c18a68e212d87b00016466c3685c266ecd72646f88b2f180fb88 AS build
+FROM registry.access.redhat.com/hi/go:1.27-builder@sha256:1d7db82d45b73dcaa000879d431f130e751a7e8f613f5796bcf2f447dd0ea82c AS build
 WORKDIR /workspace
 COPY --chown=65532:0 go.mod go.sum ./
 RUN go mod download
